@@ -1,0 +1,8 @@
+# Tested with Python 3.10.15 on Apple silicon (PyTorch MPS backend); CUDA and CPU also work.
+torch==2.14.1
+numpy==2.2.5
+pandas==2.3.3
+pyarrow==25.0.1
+scikit-learn==1.7.2
+scipy==1.15.2
+matplotlib==3.10.9

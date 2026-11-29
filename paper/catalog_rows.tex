@@ -1,0 +1,41 @@
+\texttt{o001\_mem\_hi} & masking & bidir & Masking: high-ratio (40\%) masked event modeling (MAE-style). \\
+\texttt{o002\_mem\_span} & masking & bidir & Masking: contiguous span masking (span 8, 30\%). \\
+\texttt{o003\_mem\_timestamp} & masking & bidir & Masking: whole-timestamp masking (mask all co-occurring events). \\
+\texttt{o004\_value\_mask} & masking & bidir & Masking (value-only): for 30\% of measurement tokens hide only the value (token $\to$ CODE|nv) and predict the decile bin; plus standard 15\% MEM on everything else. \\
+\texttt{o005\_suffix\_mask} & masking & bidir & Masking (forecast-MEM): bidirectional, but mask a random contiguous *suffix* (10-40\%) of the window plus 10\% random tokens. \\
+\texttt{o006\_mem\_curriculum} & masking & bidir & Masking curriculum: mask ratio ramps 15\% $\to$ 50\% over training (easy $\to$ hard). \\
+\texttt{o007\_mtp} & autoregressive & causal & Autoregressive multi-token prediction: heads predict tokens t+1..t+4. \\
+\texttt{o008\_nextday\_bag} & temporal & causal & Temporal: original-CLMBR-style next-day bag-of-codes prediction. \\
+\texttt{o009\_multihorizon\_bag} & temporal & causal & Temporal/hierarchical-in-time: future bags at 1h, 1d, 7d, 30d. \\
+\texttt{o010\_ntp\_tte} & temporal & causal & Temporal: next-token + MOTOR time-to-event. \\
+\texttt{o011\_tte\_dense} & temporal & causal & Temporal: MOTOR with 512 codes and 128 positions. \\
+\texttt{o012\_poisson\_counts} & temporal & causal & Temporal: Poisson regression of how many times each base code occurs in the next 24h (intensity, not just presence). \\
+\texttt{o013\_hier\_ntp} & hierarchical & causal & Hierarchical NTP: next token CE plus auxiliary CE on the next token's coarse levels (domain/ICD-chapter/ATC-group, ICD-2char/ATC-subgroup, base code). \\
+\texttt{o014\_hier\_bag} & hierarchical & causal & Hierarchical x multi-horizon future bags: presence of codes at 3 levels of the code hierarchy (level-1, level-2, base) at horizons 1h/1d/7d/30d. \\
+\texttt{o015\_coarse2fine} & hierarchical & causal & Hierarchical curriculum: NTP whose target granularity anneals coarse $\to$ fine over training (level-1 group, then level-2, then exact token), mixed by progress. \\
+\texttt{o016\_mem\_simclr} & contrastive & bidir & Contrastive: MEM + SimCLR between two event-dropout views. \\
+\texttt{o017\_cpc} & contrastive & causal & Contrastive predictive coding: from causal state h\_i, predict the (stop-grad) mean state of the next 64 events; InfoNCE against other positions/patients in the batch. \\
+\texttt{o018\_patient\_contrast} & contrastive & bidir & Contrastive (patient identity): MEM + InfoNCE between pooled representations of two different (preferably disjoint) windows of the same patient. \\
+\texttt{o019\_data2vec} & jepa & bidir & JEPA/self-distillation (data2vec-EHR): student sees span-masked input, EMA teacher sees the full window; regress the teacher's average of top-3 layer-normed block outputs at masked positions. \\
+\texttt{o020\_ijepa} & jepa & bidir & JEPA (I-JEPA-EHR): 4 target blocks (spans of $\sim$24 events) are removed from the context encoder's attention (keys invalid); a narrow 2-layer predictor gets context outputs + mask tokens with the targets' time embeddings and predicts EMA-teacher latents of the blocks. \\
+\texttt{o021\_future\_jepa} & jepa & causal & JEPA in time (T-JEPA, causal): at sampled positions i the predictor maps the causal state h\_i (+ the horizon embedding) to the EMA teacher's mean latent over the next k events, for k in {8, 64, 256}. \\
+\texttt{o022\_tjepa\_ntp} & jepa & causal & T-JEPA + next-token prediction (token grounding + latent forecasting). \\
+\texttt{o023\_electra} & denoising & bidir & Denoising (ELECTRA-style replaced-event detection): 15\% of events are replaced by events sampled from elsewhere in the batch (empirical distribution); predict for every event whether it is original, plus light MEM on [MASK]ed 5\%. \\
+\texttt{o024\_factorized\_mem} & hierarchical & bidir & Hierarchical/ordinal MEM: masked events predict (level-1, level-2, base) codes and, for measurements, the value decile with an ordinal (cumulative-logit) loss conditioned on the true base. \\
+\texttt{o025\_mem\_vicreg} & contrastive & bidir & Contrastive-free joint embedding (VICReg): MEM + VICReg between pooled reps of two independently masked views (2 forwards). \\
+\texttt{o026\_time\_mask} & masking & bidir & Masking in time: for 20\% of events hide the inter-event gap (dt=0, age frozen to previous event) and regress log1p(gap hours); plus 15\% MEM. \\
+\texttt{o027\_ntp\_bag} & temporal & causal & Temporal: next-token + next-day bag. \\
+\texttt{o028\_next\_set} & autoregressive & causal & Set-valued next-step prediction: from the last event of each timestamp, predict the *set* of base codes at the next distinct timestamp (permutation-invariant; removes the arbitrary within-timestamp ordering that makes NTP partly trivial). \\
+\texttt{o030\_lab\_forecast} & temporal & causal & Value-aware time-to-event ("physiology forecasting"): for each measurement concept, predict the decile of its NEXT observed value (10-way, 70 concepts) plus MOTOR TTE over codes. \\
+\texttt{o031\_bi2causal\_distill} & jepa & causal & Bidirectional-to-causal self-distillation: causal student; EMA teacher = same weights run bidirectionally on the full window; student regresses the teacher's latent at each position (i.e. \\
+\texttt{o034\_barlow\_patient} & contrastive & causal & Joint embedding (Barlow Twins) between two windows of the same patient, + NTP (causal). \\
+\texttt{o035\_encounter\_outcome} & temporal & causal & Encounter-outcome self-supervision: at positions inside a hospital stay, predict (a) the set of diagnosis codes recorded at the stay's discharge, (b) log time remaining to discharge, (c) whether the record ends with death within 30 days. \\
+\texttt{o036\_reweighted\_ntp} & autoregressive & causal & NTP with inverse-sqrt-frequency weighting of target base codes (vitals/labs dominate 80\% of events; upweight rare clinical events like diagnoses and meds). \\
+\texttt{o037\_crosstime\_ntp} & autoregressive & causal & Cross-time NTP: from the last event of each timestamp, predict the first token of the next timestamp; within-timestamp transitions are not supervised (they leak ordering artefacts). \\
+\texttt{o038\_hjepa} & jepa & bidir & Hierarchical JEPA (H-JEPA): span-masked bidirectional student predicts EMA-teacher latents at three temporal scales: masked events, the mean latent of each masked event's timestamp group, and the mean latent of its calendar day. \\
+\texttt{o039\_bidir\_end\_tte} & temporal & bidir & Readout-aligned forecasting: a bidirectional MEM encoder, plus MOTOR time-to-event computed only at the LAST valid position of the window (targets lie strictly beyond the window, so bidirectional attention cannot leak them). \\
+\texttt{o040\_bidir\_end\_bags} & temporal & bidir & Readout-aligned forecasting (bags): bidirectional MEM + multi-horizon future bags (1h/1d/7d/30d) predicted from the last position and from the mean-pooled state of the window (exactly the two probe readouts). \\
+\texttt{o041\_past\_future\_clip} & contrastive & bidir & Temporal contrastive (past/future CLIP): encode the current window and the immediately following window of the same patient; InfoNCE between pooled past and pooled future (+ MEM). \\
+\texttt{o042\_window\_jepa} & jepa & bidir & Cross-window JEPA: from the current window (bidir, MEM-masked) a predictor regresses the EMA teacher's pooled latent of the NEXT window of the same patient (plus the log time gap to it). \\
+\texttt{o044\_noisy\_ntp} & denoising & causal & Denoising autoregression: causal NTP where 15\% of *input* events are replaced by [MASK] (targets stay clean). \\
+\texttt{o045\_dual\_mode} & masking & causal & Dual-mode pretraining: the SAME weights are trained causally (NTP) on half the batch and bidirectionally (MEM) on the other half; evaluated causally. \\
