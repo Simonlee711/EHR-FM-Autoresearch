@@ -8,9 +8,6 @@ backbone, compute budget, probe and tasks. Candidates are screened at 0.96M para
 along a scaling ladder up to 86M parameters. The selected objective is then tested at two external ICU datasets and on
 a Mamba-2 backbone.
 
-> **Internal pre-publication snapshot for co-authors.** Please do not redistribute. This repository holds code only.
-> Data, checkpoints and results stay on the study workstation (see `.gitignore`).
-
 ## Repository layout
 
 | Path | Contents |
