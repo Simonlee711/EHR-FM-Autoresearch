@@ -1,7 +1,6 @@
 # Autonomous research over self-supervised objectives for EHR foundation models
 
-Code for *Autonomous research over self-supervised objectives for EHR foundation models, tested across
-scales and hospitals* (Lee et al.).
+Code for *Autonomous research with coding agents identifies effective self-supervised objectives for electronic health record foundation models* (Lee et al.).
 
 A coding agent (Claude Opus 5.5 in Claude Code) writes self-supervised pretraining objectives for a fixed EHR
 transformer and hill-climbs on the 14 FoMoH clinical prediction tasks. Everything else is held fixed: data, tokenizer,
