@@ -158,15 +158,3 @@ python numbers_extra.py
 ## Model weights
 
 The weights of every pretrained model will be released on the Hugging Face Hub on publication. They are not kept in this repository (`checkpoints/` is ignored).
-
-## Citation
-
-```bibtex
-@article{lee2026autonomous,
-  title  = {Autonomous research over self-supervised objectives for {EHR} foundation models, tested across scales and hospitals},
-  author = {Lee, Simon A. and Sha, Jiahang and Sun, Minghui and Wang, William Ke and Jeong, Moonseong and Jing, Zilin and
-            Choi, Young Sang and Cornelis, Louisa and Esmaeilpour, Zeinab and Heydari, Ali and Metwally, Ahmed and
-            Zhou, Hao and Xu, Xuhai and Joshi, Shalmali and Wang, Wei and Chiang, Jeffrey N.},
-  year   = {2026}
-}
-```
